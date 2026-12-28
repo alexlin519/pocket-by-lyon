@@ -54,7 +54,23 @@ function paint() {
     row.querySelector("img").src = img.thumb;
     row.querySelector("img").style.transform =
       "rotate(" + img.turn * 90 + "deg)";
-    row.querySelector(".filename").textContent = img.name;
+    const label = row.querySelector(".filename");
+    const name = document.createElement("span");
+    name.textContent = img.name;
+    const favor = document.createElement("button");
+    favor.setAttribute("aria-pressed", String(!!img.priority));
+    favor.setAttribute(
+      "aria-label",
+      "Prioritize fine print on page " + (i + 1),
+    );
+    favor.textContent = img.priority ? "★ Priority" : "☆ Priority";
+    favor.onclick = () => {
+      img.priority = !img.priority;
+      favor.setAttribute("aria-pressed", String(img.priority));
+      favor.textContent = img.priority ? "★ Priority" : "☆ Priority";
+      dirty();
+    };
+    label.append(name, favor);
     for (let [key, label, disabled] of [
       ["up", "Move up", i === 0],
       ["down", "Move down", i === images.length - 1],
@@ -173,7 +189,7 @@ function pack(pages, paper) {
 }
 async function convert(cap) {
   const paper = $("paper").value;
-  for (let [length, q] of [
+  const settings = [
     [2400, 0.95],
     [2200, 0.82],
     [1800, 0.72],
@@ -182,10 +198,22 @@ async function convert(cap) {
     [990, 0.52],
     [780, 0.46],
     [600, 0.4],
-  ]) {
+  ];
+  // Try giving starred pages a two-step head start, then taper it off at
+  // the smallest available setting so a priority cannot make a job fail.
+  const extra =
+    images.some((img) => img.priority) && images.some((img) => !img.priority)
+      ? 2
+      : 0;
+  for (let step = 0; step < settings.length + extra; step++) {
     const pages = [];
     let sum = 0;
     for (let img of images) {
+      const index = Math.max(
+        0,
+        Math.min(settings.length - 1, step - (img.priority ? extra : 0)),
+      );
+      const [length, q] = settings[index];
       say(
         "Fitting pages · " +
           length +
@@ -216,16 +244,24 @@ async function convert(cap) {
     }
     if (pages.length !== images.length) continue;
     const blob = pack(pages, paper);
-    if (blob.size < cap)
+    if (blob.size < cap) {
+      document.querySelectorAll("#pages .filename").forEach((el, i) => {
+        const b = document.createElement("small");
+        b.textContent =
+          pages[i].w + " × " + pages[i].h + " · " + fmt(pages[i].blob.size);
+        b.title = b.textContent;
+        el.append(b);
+      });
       return {
         blob,
         pages: pages.map((p) => p.blob),
         name: "pageparcel-" + pages.length + ".pdf",
         details: pages.length + (pages.length === 1 ? " page" : " pages"),
         note:
-          (length < 1300 ? "Strong compression. " : "") +
+          (step >= 4 ? "Strong compression. " : "") +
           "Preview each scan for clarity. Check paper layout in the downloaded PDF.",
       };
+    }
   }
   throw Error(
     "Cannot fit without losing more detail. Remove pages or increase the limit.",

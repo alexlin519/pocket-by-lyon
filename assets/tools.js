@@ -8,6 +8,7 @@ function say(text = "", error = false) {
   $("status").className = error ? "error" : "";
 }
 function dirty() {
+  document.querySelectorAll("#pages small").forEach((b) => b.remove());
   if (output) URL.revokeObjectURL(output);
   output = "";
   previewURLs.forEach((s) => URL.revokeObjectURL(s));

@@ -385,3 +385,43 @@ dialog .row {
     gap: 6px;
   }
 }
+
+#pages .filename > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pages .filename button {
+  color: var(--dim);
+  border-radius: 6px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+#pages .filename button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: bold;
+}
+#pages small {
+  font: 11px var(--mono);
+  color: var(--dim);
+}
+#priorityNote {
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 10px;
+}
+@media (max-width: 500px) {
+  #pages .row {
+    flex-wrap: wrap;
+  }
+  #pages .filename {
+    min-width: calc(100% - 72px);
+  }
+  #pages .actions {
+    margin-left: auto;
+    gap: 12px;
+  }
+  #pages .actions button {
+    padding: 9px;
+  }
+}

@@ -14,7 +14,7 @@ Daily games use the UTC date. Moonbuoy rotates through a 60-board daily pool. Pr
 ## Make
 
 - **[ExactFrame](https://alexlin519.github.io/pocket-by-lyon/exactframe/)** — move, zoom and rotate a photo within a frame. The JPEG encoder searches quality settings for a file below your KB limit at the exact pixel dimensions.
-- **[PageParcel](https://alexlin519.github.io/pocket-by-lyon/pageparcel/)** — order and rotate up to 24 images. A small PDF writer embeds JPEG streams and checks the final file size, retrying with smaller settings when needed. Pick natural proportions, A4 or US Letter.
+- **[PageParcel](https://alexlin519.github.io/pocket-by-lyon/pageparcel/)** — order and rotate up to 24 images. Star the pages with fine print to compress other pages first. A small PDF writer embeds JPEG streams and checks the final file size, retrying with smaller settings when needed. Pick natural proportions, A4 or US Letter.
 
 The tools accept JPEG, PNG and WebP. Files are processed in browser memory. They are not sent to a file service. The app includes no analytics. The hosting provider receives ordinary page requests. To work disconnected, download the repository, unzip it and open `index.html` locally.
 
