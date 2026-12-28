@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8ef" />
+    <meta
+      name="description"
+      content="Resize and crop a photo to exact pixel dimensions under a target file size in KB. Export a JPEG locally, without uploading your photo."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ExactFrame — Resize a photo to pixels & KB · Pocket by lyon</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link
+      rel="canonical"
+      href="https://alexlin519.github.io/pocket-by-lyon/exactframe/"
+    />
+    <meta
+      property="og:title"
+      content="ExactFrame — Resize a photo to pixels & KB"
+    />
+    <meta
+      property="og:description"
+      content="Resize and crop a photo to exact pixel dimensions under a target file size in KB. Export a JPEG locally, without uploading your photo."
+    />
+    <meta
+      property="og:image"
+      content="https://alexlin519.github.io/pocket-by-lyon/assets/editions.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://alexlin519.github.io/pocket-by-lyon/exactframe/"
+    />
+    <link rel="stylesheet" href="../assets/common.css" />
+    <link rel="stylesheet" href="../assets/tools.css" />
+  </head>
+  <body class="exactframe">
+    <header>
+      <a href="../index.html" class="brand"
+        ><img src="../assets/mark.svg" alt="" />Pocket <span>by lyon</span></a
+      >
+      <a class="smallLink" data-icon="back" href="../index.html"
+        >All editions</a
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">03 / Image tool</div>
+        <h1>ExactFrame</h1>
+        <p class="sub">
+          Get a JPEG at the exact dimensions you need, under your size limit.
+        </p>
+        <div class="private" data-icon="lock">
+          Processed on your device. No file uploads.
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel">
+          <input
+            id="file"
+            hidden
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <div id="drop">
+            <div class="art" aria-hidden="true">
+              <img alt="" src="../assets/print.svg" />
+            </div>
+            <h2>Drop a photo</h2>
+            <p>JPG, PNG or WebP · one image</p>
+            <button id="choose" class="btn" data-icon="add">
+              Choose a photo
+            </button>
+          </div>
+          <div id="loaded" hidden>
+            <div class="row spread">
+              <span id="filename"></span
+              ><button class="smallLink" id="remove" data-icon="remove">
+                Remove
+              </button>
+            </div>
+            <div id="crop">
+              <canvas
+                id="preview"
+                aria-label="Drag or use arrow keys to position your photo"
+                tabindex="0"
+              ></canvas>
+            </div>
+            <div class="row adjust">
+              <label for="zoom">Zoom</label
+              ><input
+                type="range"
+                min="1"
+                max="5"
+                step="0.01"
+                id="zoom"
+                value="1"
+              /><button id="rotate" data-icon="redo" class="smallLink">
+                Rotate
+              </button>
+            </div>
+            <p class="hint">Drag or use arrow keys to move your photo.</p>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>Output size</legend>
+            <div class="presets">
+              <button data-size="630,810,250">630 × 810</button
+              ><button data-size="600,600,240">600 × 600</button
+              ><button data-size="1200,630,500">1200 × 630</button>
+            </div>
+            <div class="fields">
+              <label
+                >Width (px)<input
+                  type="number"
+                  inputmode="numeric"
+                  id="w"
+                  value="630"
+                  min="1"
+                  max="6000" /></label
+              ><label
+                >Height (px)<input
+                  type="number"
+                  inputmode="numeric"
+                  id="h"
+                  value="810"
+                  min="1"
+                  max="6000"
+              /></label>
+            </div>
+            <label
+              >File limit (KB)<input
+                type="number"
+                inputmode="decimal"
+                id="limit"
+                value="250"
+                min="1"
+                max="50000"
+                step="any"
+            /></label>
+          </fieldset>
+          <button id="build" class="btn" disabled>
+            Make JPEG <span data-icon="arrow"></span>
+          </button>
+          <div id="status" role="status"></div>
+          <div id="ready" hidden>
+            <div class="row spread">
+              <strong id="size"></strong
+              ><button id="inspect" class="smallLink">Preview ↗</button>
+            </div>
+            <a class="btn" id="save" data-icon="download">Download JPEG</a>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>What gets changed?</summary>
+        <p>
+          The frame fills without stretching. Moving and zooming change the
+          crop. We export a new JPEG on a white background, adjusting quality to
+          fit your limit. Small originals may look blurry when enlarged. Presets
+          are examples only. Check the result and any submission rules yourself.
+          1 KB = 1,000 bytes. 1 MB = 1,000,000 bytes. Refreshing clears your
+          work.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span>Files stay on this device. No ads.</span
+      ><a
+        href="https://github.com/alexlin519/pocket-by-lyon/tree/main/exactframe"
+        >Built by lyon ↗</a
+      >
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script src="../assets/tools.js"></script>
+    <script src="../exactframe/app.js"></script>
+  </body>
+</html>

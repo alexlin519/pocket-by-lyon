@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8ef" />
+    <meta
+      name="description"
+      content="Pair matching stamps across a collection of little illustrated stacks. Undo, reshuffle, and play a fresh daily deal."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Postpile — Daily stamp matching game · Pocket by lyon</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link
+      rel="canonical"
+      href="https://alexlin519.github.io/pocket-by-lyon/postpile/"
+    />
+    <meta property="og:title" content="Postpile — Daily stamp matching game" />
+    <meta
+      property="og:description"
+      content="Pair matching stamps across a collection of little illustrated stacks. Undo, reshuffle, and play a fresh daily deal."
+    />
+    <meta
+      property="og:image"
+      content="https://alexlin519.github.io/pocket-by-lyon/assets/editions.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://alexlin519.github.io/pocket-by-lyon/postpile/"
+    />
+    <link rel="stylesheet" href="../assets/common.css" />
+    <link rel="stylesheet" href="../assets/game.css" />
+  </head>
+  <body class="postpile">
+    <header>
+      <a href="../index.html" class="brand"
+        ><img src="../assets/mark.svg" alt="" />Pocket <span>by lyon</span></a
+      >
+      <a class="smallLink" data-icon="back" href="../index.html"
+        >All editions</a
+      >
+    </header>
+    <main>
+      <section class="gameInfo">
+        <div class="eyebrow">01 / Matching game</div>
+        <div class="titleLine">
+          <h1>Postpile</h1>
+          <button id="help" data-icon="info" aria-label="How to play"></button>
+        </div>
+        <p class="sub">
+          Pick two matching stamps on top of any stacks. Clear the desk in as
+          few moves as you can.
+        </p>
+        <div class="choose">
+          <label for="mode" class="sr">Puzzle</label
+          ><select id="mode">
+            <option value="0">Daily · 18 pairs</option>
+            <option value="1">Mini · 12 pairs</option>
+            <option value="2">Classic · 18 pairs</option>
+            <option value="3">Grand · 24 pairs</option></select
+          ><button class="smallLink" id="next">
+            Next <span data-icon="arrow"></span>
+          </button>
+        </div>
+        <div class="stat">
+          <span id="progress"></span><span id="record"></span>
+        </div>
+        <div id="album" aria-label="Stamp collection"></div>
+      </section>
+      <section class="boardWrap">
+        <div class="boardHead">
+          <span id="number"></span
+          ><button class="smallLink" id="share" data-icon="share">Share</button>
+        </div>
+        <div id="board" role="group" aria-label="Postpile puzzle"></div>
+        <div class="note" id="note" role="status"></div>
+        <div class="actions">
+          <button id="undo" data-icon="undo">Undo</button
+          ><button id="hint" data-icon="hint">Hint</button
+          ><button id="reset" data-icon="redo">Restart</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Progress saved in this browser.</span
+      ><a href="https://github.com/alexlin519/pocket-by-lyon/tree/main/postpile"
+        >Built by lyon ↗</a
+      >
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script src="../assets/game.js"></script>
+    <script src="../postpile/play.js"></script>
+  </body>
+</html>

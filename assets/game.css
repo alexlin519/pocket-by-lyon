@@ -1,0 +1,395 @@
+.moonbuoy {
+  --ink: #fffbdf;
+  --paper: #0c2133;
+  --panel: #153246;
+  --accent: #ffc558;
+  --dim: #b5ccd6;
+  --line: #355061;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse at 68% 46%, #133349, transparent 60%), var(--paper);
+}
+main {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+  padding: 30px 0 40px;
+  min-height: calc(100svh - 158px);
+}
+.gameInfo {
+  max-width: 405px;
+}
+.titleLine {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+}
+.titleLine h1 {
+  font-size: clamp(46px, 6vw, 78px);
+}
+#help {
+  padding: 7px;
+  color: var(--dim);
+}
+#help svg {
+  width: 24px;
+  height: 24px;
+}
+.choose,
+.stat,
+.legend,
+#album,
+.boardHead,
+.actions,
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.choose {
+  margin: 32px 0 28px;
+  justify-content: space-between;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 620;
+  font-size: 15px;
+  cursor: pointer;
+  min-width: 52%;
+}
+.stat {
+  border-top: 1px solid var(--line);
+  padding: 19px 0 0;
+  justify-content: space-between;
+  font-weight: 600;
+}
+#record {
+  color: var(--dim);
+  font-size: 14px;
+}
+#album,
+.legend {
+  margin-top: 22px;
+  gap: 9px;
+  color: var(--dim);
+  font-size: 14px;
+}
+#album img {
+  width: 10%;
+  filter: grayscale(1);
+  opacity: 0.32;
+}
+#album .found {
+  opacity: 1;
+  filter: drop-shadow(0 2px 2px #48220628);
+}
+.legend b {
+  font-size: 23px;
+  margin-left: 18px;
+}
+.boardWrap {
+  max-width: 550px;
+  width: 100%;
+  justify-self: end;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 20px 26px 12px;
+  background: var(--panel);
+}
+.boardHead,
+.actions {
+  justify-content: space-between;
+}
+.boardHead {
+  font: 13px var(--mono);
+  letter-spacing: 0.04em;
+}
+.actions {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  gap: 0;
+}
+.actions button {
+  font-size: 14px;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 8px 8px;
+  font-weight: 620;
+}
+.actions button:hover:not(:disabled),
+#help:hover {
+  color: var(--accent);
+}
+.note {
+  min-height: 24px;
+  font-size: 14px;
+  color: var(--dim);
+  text-align: center;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+#board {
+  display: grid;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.postpile #board {
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.6vw, 22px);
+  padding: 32px 6px;
+}
+.postpile .boardWrap {
+  background: #f2e6cf;
+  border-color: #e3d5bb;
+  --line: #dac9ad;
+}
+.pile {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 8px;
+  background: #e9dabe;
+  outline-offset: 5px;
+}
+.pile img {
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  filter: drop-shadow(0 2px 1px #291e1833);
+  transform: rotate(var(--tilt));
+  transition: transform 0.18s;
+  pointer-events: none;
+}
+.pile i {
+  position: absolute;
+  inset: 1px;
+  background: #fff9dc;
+  box-shadow: 0 1px 2px #1e160c40;
+}
+.pile.chosen img,
+.pile.suggest img {
+  transform: translateY(-5px) scale(1.05);
+}
+.pile.chosen {
+  outline: 3px solid #262e22;
+}
+.pile.suggest {
+  outline: 3px solid #f25229;
+}
+.pile span {
+  font: 11px var(--mono);
+  position: absolute;
+  bottom: -6px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #26362e;
+  color: #fff;
+  box-shadow: 0 0 0 2px #faf2d9;
+}
+@media (hover: hover) {
+  .pile:not(:disabled):hover img {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+.moonbuoy #board {
+  margin: 15px 0 20px;
+  gap: 5px;
+  grid-template-columns: 0.58fr repeat(var(--n), 1fr);
+  grid-template-rows: 0.58fr repeat(var(--n), 1fr);
+  aspect-ratio: 1;
+}
+.cell,
+.count {
+  display: grid;
+  place-items: center;
+  font: 18px var(--mono);
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.cell {
+  border-radius: 12%;
+  background: #214458;
+  color: #a0c5cc;
+  box-shadow: inset 0 -2px 0 #19384a;
+}
+.cell:not(:disabled):hover {
+  background: #2d5265;
+}
+.cell.lit {
+  background: #31546a;
+}
+.cell img {
+  width: 76%;
+  position: absolute;
+  animation: pop 0.25s ease-out;
+}
+.cell.empty {
+  font: 28px DM;
+}
+.cell.clue {
+  background: transparent;
+  box-shadow: none;
+}
+.clue span {
+  border: 1.5px solid;
+  border-radius: 50%;
+  position: absolute;
+  width: 74%;
+  height: 74%;
+  display: grid;
+  place-items: center;
+}
+.done {
+  color: #6dd6b7;
+}
+.wrong {
+  color: #ff8b71;
+}
+.advice {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+@keyframes pop {
+  0% {
+    scale: 0.55;
+  }
+  60% {
+    scale: 1.09;
+  }
+}
+@media (max-width: 900px) {
+  main {
+    gap: 3%;
+    grid-template-columns: 39% 58%;
+  }
+  .boardWrap {
+    padding: 14px;
+  }
+  .stat {
+    font-size: 14px;
+  }
+  .legend {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .legend b {
+    margin-left: 7px;
+  }
+}
+@media (max-width: 730px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    gap: 15px;
+    padding: 22px 0 28px;
+    min-height: auto;
+  }
+  .gameInfo {
+    width: 100%;
+    max-width: none;
+  }
+  .titleLine {
+    justify-content: space-between;
+    margin: 0 0 8px;
+  }
+  .titleLine h1 {
+    font-size: 43px;
+  }
+  .gameInfo .eyebrow,
+  .gameInfo .legend,
+  #album {
+    display: none;
+  }
+  .sub {
+    font-size: 15px;
+    max-width: none;
+    line-height: 1.4;
+  }
+  .choose {
+    margin: 13px 0 9px;
+  }
+  .stat {
+    padding: 0;
+    border: none;
+  }
+  select {
+    padding: 6px 8px;
+  }
+  .boardWrap {
+    border-radius: 20px;
+    padding: 15px 14px 9px;
+  }
+  .postpile #board {
+    padding: 23px 5px 26px;
+    gap: 16px;
+  }
+  .actions button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 12px 6px 5px;
+  }
+  .note {
+    font-size: 13px;
+    min-height: 18px;
+  }
+  .actions {
+    margin-top: 8px;
+  }
+  .cell,
+  .count {
+    font-size: 15px;
+  }
+  .moonbuoy #board {
+    gap: 4px;
+    margin: 10px 0 14px;
+  }
+  .pile span {
+    font-size: 10px;
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.pile i.peek {
+  inset: auto 9% -6px 9%;
+  height: 12%;
+  border: 1.5px solid #fff8dc;
+  box-shadow: none;
+}
+#record {
+  text-align: right;
+}
+.stat {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gameInfo .sub {
+  text-wrap: balance;
+}
+@media (min-width: 731px) and (max-width: 900px) {
+  .titleLine {
+    gap: 4px;
+  }
+  .titleLine h1 {
+    font-size: 5.6vw;
+  }
+}

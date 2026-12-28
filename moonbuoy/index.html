@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c2133" />
+    <meta
+      name="description"
+      content="A daily logic puzzle. Locate beacons by reading the counts along the coast and clues in the water."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Moonbuoy — Daily beacon logic puzzle · Pocket by lyon</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link
+      rel="canonical"
+      href="https://alexlin519.github.io/pocket-by-lyon/moonbuoy/"
+    />
+    <meta property="og:title" content="Moonbuoy — Daily beacon logic puzzle" />
+    <meta
+      property="og:description"
+      content="A daily logic puzzle. Locate beacons by reading the counts along the coast and clues in the water."
+    />
+    <meta
+      property="og:image"
+      content="https://alexlin519.github.io/pocket-by-lyon/assets/editions.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://alexlin519.github.io/pocket-by-lyon/moonbuoy/"
+    />
+    <link rel="stylesheet" href="../assets/common.css" />
+    <link rel="stylesheet" href="../assets/game.css" />
+  </head>
+  <body class="moonbuoy">
+    <header>
+      <a href="../index.html" class="brand"
+        ><img src="../assets/mark.svg" alt="" />Pocket <span>by lyon</span></a
+      >
+      <a class="smallLink" data-icon="back" href="../index.html"
+        >All editions</a
+      >
+    </header>
+    <main>
+      <section class="gameInfo">
+        <div class="eyebrow">02 / Logic game</div>
+        <div class="titleLine">
+          <h1>Moonbuoy</h1>
+          <button id="help" data-icon="info" aria-label="How to play"></button>
+        </div>
+        <p class="sub">
+          Place beacons to meet the row and column totals. Circles count
+          adjacent beacons, excluding diagonals.
+        </p>
+        <div class="choose">
+          <label for="mode" class="sr">Puzzle</label
+          ><select id="mode">
+            <option value="0">Daily · 5 × 5</option>
+            <option value="1">Cove · 5 × 5</option>
+            <option value="2">Inlet · 6 × 6</option>
+            <option value="3">Fjord · 7 × 7</option></select
+          ><button class="smallLink" id="next">
+            Next <span data-icon="arrow"></span>
+          </button>
+        </div>
+        <div class="stat">
+          <span id="progress"></span><span id="record"></span>
+        </div>
+        <div class="legend">
+          <img src="../assets/buoy.svg" width="26" alt="" /> Beacon
+          <b>×</b> Empty <b>②</b> Clue
+        </div>
+      </section>
+      <section class="boardWrap">
+        <div class="boardHead">
+          <span id="number"></span
+          ><button class="smallLink" id="share" data-icon="share">Share</button>
+        </div>
+        <div id="board" role="group" aria-label="Moonbuoy puzzle"></div>
+        <div class="note" id="note" role="status"></div>
+        <div class="actions">
+          <button id="undo" data-icon="undo">Undo</button
+          ><button id="hint" data-icon="hint">Hint</button
+          ><button id="reset" data-icon="redo">Restart</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Progress saved in this browser.</span
+      ><a href="https://github.com/alexlin519/pocket-by-lyon/tree/main/moonbuoy"
+        >Built by lyon ↗</a
+      >
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script src="../assets/game.js"></script>
+    <script src="../moonbuoy/levels.js"></script>
+    <script src="../moonbuoy/play.js"></script>
+  </body>
+</html>

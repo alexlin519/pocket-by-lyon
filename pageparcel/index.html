@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8ef" />
+    <meta
+      name="description"
+      content="Turn JPG, PNG and WebP scans into one ordered PDF under a file size limit, right in your browser. No file upload."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>PageParcel — Images to PDF with an MB limit · Pocket by lyon</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <link
+      rel="canonical"
+      href="https://alexlin519.github.io/pocket-by-lyon/pageparcel/"
+    />
+    <meta
+      property="og:title"
+      content="PageParcel — Images to PDF with an MB limit"
+    />
+    <meta
+      property="og:description"
+      content="Turn JPG, PNG and WebP scans into one ordered PDF under a file size limit, right in your browser. No file upload."
+    />
+    <meta
+      property="og:image"
+      content="https://alexlin519.github.io/pocket-by-lyon/assets/editions.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://alexlin519.github.io/pocket-by-lyon/pageparcel/"
+    />
+    <link rel="stylesheet" href="../assets/common.css" />
+    <link rel="stylesheet" href="../assets/tools.css" />
+  </head>
+  <body class="pageparcel">
+    <header>
+      <a href="../index.html" class="brand"
+        ><img src="../assets/mark.svg" alt="" />Pocket <span>by lyon</span></a
+      >
+      <a class="smallLink" data-icon="back" href="../index.html"
+        >All editions</a
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">04 / PDF tool</div>
+        <h1>PageParcel</h1>
+        <p class="sub">
+          Turn photos and scans into one PDF, in order and under your size
+          limit.
+        </p>
+        <div class="private" data-icon="lock">
+          Processed on your device. No file uploads.
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel">
+          <input
+            id="file"
+            hidden
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+          />
+          <div id="drop">
+            <div class="art" aria-hidden="true">
+              <img alt="" src="../assets/leaf.svg" />
+            </div>
+            <h2>Drop your scans</h2>
+            <p>JPG, PNG or WebP · up to 24 images</p>
+            <button id="choose" class="btn" data-icon="add">
+              Choose images
+            </button>
+          </div>
+          <div id="loaded" hidden>
+            <div class="row spread">
+              <span id="filename"></span
+              ><button class="smallLink" id="remove" data-icon="remove">
+                Clear all
+              </button>
+            </div>
+            <div id="pages"></div>
+            <div class="row spread">
+              <button id="add" data-icon="add" class="smallLink">
+                Add photos</button
+              ><span id="count"></span>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>PDF settings</legend>
+            <label
+              >File limit (MB)<input
+                id="limit"
+                type="number"
+                inputmode="decimal"
+                value="4"
+                min="0.05"
+                max="50"
+                step="any"
+            /></label>
+            <div class="presets">
+              <button data-size="0.5">500 KB</button
+              ><button data-size="2">2 MB</button
+              ><button data-size="4">4 MB</button
+              ><button data-size="10">10 MB</button>
+            </div>
+            <label
+              >Paper size<select id="paper">
+                <option value="auto">Match image shape</option>
+                <option value="a4">A4 · fit inside</option>
+                <option value="letter">US Letter · fit inside</option>
+              </select></label
+            >
+          </fieldset>
+          <button id="build" class="btn" disabled>
+            Make PDF <span data-icon="arrow"></span>
+          </button>
+          <div id="status" role="status"></div>
+          <div id="ready" hidden>
+            <div class="row spread">
+              <strong id="size"></strong
+              ><button id="inspect" class="smallLink">Preview ↗</button>
+            </div>
+            <a class="btn" id="save" data-icon="download">Download PDF</a>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>How does the file limit work?</summary>
+        <p>
+          We try a series of image quality and resolution settings, then measure
+          the entire PDF. The file contains pictures only, with no searchable
+          text. Add images of your pages, not existing PDFs. Review fine print
+          before using it. 1 KB = 1,000 bytes. 1 MB = 1,000,000 bytes.
+          Refreshing clears your work.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <span>Files stay on this device. No ads.</span
+      ><a
+        href="https://github.com/alexlin519/pocket-by-lyon/tree/main/pageparcel"
+        >Built by lyon ↗</a
+      >
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="../assets/common.js"></script>
+    <script src="../assets/tools.js"></script>
+    <script src="../pageparcel/app.js"></script>
+  </body>
+</html>

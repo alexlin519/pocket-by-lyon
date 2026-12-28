@@ -1,0 +1,229 @@
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(40px, 6vw, 78px) 0;
+}
+.intro h1 {
+  font-size: clamp(54px, 7vw, 96px);
+  letter-spacing: -0.07em;
+}
+.intro h1 span {
+  color: var(--accent);
+}
+.intro p {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+.edition {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition:
+    box-shadow 0.22s,
+    transform 0.22s;
+}
+.edition:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #6341230f;
+}
+.caption {
+  padding: 27px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.caption .eyebrow {
+  font-size: 11px;
+  color: var(--dim);
+  margin-bottom: 17px;
+  gap: 8px;
+}
+.eyebrow:before {
+  height: 7px;
+  width: 7px;
+}
+.caption p {
+  color: var(--dim);
+  margin: 9px 0 20px;
+  max-width: 25ch;
+  font-size: 15px;
+}
+.go {
+  margin-top: auto;
+  border-radius: 50%;
+  padding: 8px;
+  border: 1px solid var(--line);
+}
+.edition:hover .go {
+  color: var(--paper);
+  background: var(--ink);
+}
+.cover {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background-color: #f8bc77;
+  background-image: radial-gradient(#854b182b 0.9px, transparent 1px);
+  background-size: 7px 7px;
+}
+.cover div {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  transition: transform 0.38s;
+}
+.edition:hover .cover div {
+  transform: scale(1.07) rotate(3deg);
+}
+.cover img,
+.cover i,
+.cover b {
+  position: absolute;
+  display: block;
+}
+.cover img {
+  width: 46%;
+  filter: drop-shadow(1px 3px 2px #48180135);
+}
+.cover img:first-child {
+  left: 11%;
+  top: 15%;
+  transform: rotate(-16deg);
+}
+.cover img:nth-child(2) {
+  right: 9%;
+  top: 19%;
+  transform: rotate(12deg);
+}
+.cover img:nth-child(3) {
+  left: 27%;
+  top: 43%;
+  transform: rotate(-7deg);
+}
+.edition:nth-child(2) {
+  --accent: #325497;
+}
+.edition:nth-child(2) .cover {
+  background: #112e46;
+}
+.edition:nth-child(2) .cover img {
+  width: 122%;
+  left: -11%;
+  top: 14%;
+  transform: none;
+  filter: none;
+}
+.edition:nth-child(3) {
+  --accent: #14835b;
+}
+.edition:nth-child(3) .cover {
+  background: #b4d7af;
+}
+.edition:nth-child(3) img {
+  width: 76%;
+  left: 12%;
+  top: 23%;
+  transform: rotate(-9deg);
+  border: 5px solid white;
+}
+.edition:nth-child(3) i {
+  left: 28%;
+  top: 16%;
+  width: 44%;
+  height: 69%;
+  border: 2px solid #fff;
+  outline: 1px dashed #133e3b;
+  box-shadow: 0 0 0 100px #16342325;
+}
+.edition:nth-child(4) {
+  --accent: #bf661d;
+}
+.edition:nth-child(4) .cover {
+  background: #f6c5b3;
+}
+.edition:nth-child(4) i {
+  width: 54%;
+  height: 64%;
+  background: #f48443;
+  top: 16%;
+  left: 17%;
+  transform: rotate(-15deg);
+  border-radius: 8px;
+}
+.edition:nth-child(4) img:nth-child(2) {
+  width: 52%;
+  left: 23%;
+  top: 19%;
+  transform: rotate(-5deg);
+}
+.edition:nth-child(4) img:nth-child(3) {
+  width: 52%;
+  left: 30%;
+  top: 22%;
+  transform: rotate(10deg);
+}
+.cover b {
+  left: 13%;
+  top: 60%;
+  transform: rotate(-6deg);
+  background: #d33a22;
+  color: #fff;
+  padding: 3% 9%;
+  border-radius: 6px;
+  font: bold 18px var(--mono);
+}
+@media (max-width: 1000px) {
+  .shelf {
+    gap: 16px;
+  }
+  .caption {
+    padding: 21px 16px;
+  }
+  .caption h2 {
+    font-size: 3.2vw;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 0;
+  }
+  .intro h1 {
+    font-size: 11.6vw;
+  }
+  .shelf {
+    grid-template-columns: 1fr;
+    margin-bottom: 32px;
+  }
+  .caption h2 {
+    font-size: clamp(23px, 6.9vw, 36px);
+  }
+  .caption p {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .caption .eyebrow {
+    margin-bottom: 10px;
+  }
+  .shelf .cover div {
+    max-width: 240px;
+  }
+}
